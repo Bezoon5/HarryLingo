@@ -1,6 +1,8 @@
 HARRYLINGO OFFLINE PWA
 ======================
 
+https://bezoon5.github.io/HarryLingo/
+
 This is a standalone offline-ready learning package with 164 pre-generated
 Spanish MP3 audio recordings and a Progressive Web App manifest/service worker.
 The audio is synthetic (eSpeak NG Spanish) and may sound robotic.
