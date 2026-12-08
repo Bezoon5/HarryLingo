@@ -1411,3 +1411,44 @@ body.dark {
 .center {
   text-align: center;
 }
+
+/* v14: illustrated scenes + update line */
+.scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.choose-art {
+  border-radius: 20px;
+  overflow: hidden;
+  height: clamp(96px, 22vw, 150px);
+  margin: 0 auto 14px;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.1);
+}
+.cardart {
+  width: 100%;
+  height: 96px;
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+.home-art {
+  height: clamp(126px, 37vw, 150px);
+  margin-bottom: 12px;
+}
+.appver {
+  text-align: center;
+  margin: 18px 0 6px;
+}
+.linkbtn {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--purple);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+body.in-lesson #update {
+  display: none;
+}

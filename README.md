@@ -4,6 +4,12 @@ Duolingo-style **Spanish and French** for Years 7–12 (KS3, GCSE, A level). Ad-
 
 **Play:** https://bezoon5.github.io/HarryLingo/
 
+## What's new in v14
+
+- Illustrated Spanish and French scenes on the language chooser, the two course cards and each home screen.
+- The version number and a **Check for update** link at the bottom of the home screens. The app also checks when it opens, when you come back to it, when it's back online and every 5 minutes, and shows an **Update now** banner (never during a lesson).
+- `CHANGELOG.md` with a link to each version (`versions/v13`, `versions/v14`).
+
 ## What's new in v13
 
 - **A real example sentence for every word** (240 per language). It shows on the new-word card and in the 📖 Words list, with a speaker button.
@@ -44,6 +50,7 @@ Spanish progress is kept in the browser under the same key as V9/V10 (`harryling
 ## Releasing an update
 
 1. Change the code. Set `VERSION` in `app.js`, `version` in `version.json` and `CACHE` in `sw.js` to the new number.
-2. Merge to `main`. GitHub Pages publishes it, and open copies show an "Update now" banner.
+2. Copy the release files into `versions/vNN/` (without `sw.js`) and add a row to `CHANGELOG.md`.
+3. Merge to `main`. GitHub Pages publishes it, and open copies show an "Update now" banner.
 
 Local testing: `python -m http.server 8765` (or `START_HARRYLINGO_WINDOWS.bat`), then open http://localhost:8765.

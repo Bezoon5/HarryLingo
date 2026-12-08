@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="HarryLingo" />
+    <meta name="theme-color" content="#6045d7" />
+    <title>HarryLingo</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="icons/icon-192.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="chooser">
+    <header>
+      <div class="brand">
+        <span class="flag"></span>HarryLingo
+        <span id="ver" class="small"></span>
+      </div>
+      <div class="stats">
+        <span id="xp" class="chip">⭐ 0</span
+        ><span id="streak" class="chip">🔥 0</span
+        ><span id="gems" class="chip">💎 0</span
+        ><span id="hearts" class="chip">❤️ 5</span
+        ><button
+          id="switch"
+          class="btn ghost small"
+          aria-label="Switch language"
+          title="Switch language"
+        >
+          🌍</button
+        ><button id="settings" class="btn ghost small" aria-label="Settings">
+          ⚙️
+        </button>
+      </div>
+    </header>
+    <div id="update" class="hidden" role="status"></div>
+    <main>
+      <nav class="nav">
+        <button data-page="home" class="active">🏠 Home</button
+        ><button data-page="learn">📘 Learn</button
+        ><button data-page="play">🎮 Play</button
+        ><button data-page="progress">🏆 Progress</button>
+      </nav>
+      <div id="app"></div>
+      <div class="footer">
+        HarryLingo · Spanish &amp; French · Year 7–12 · Works offline · No
+        open-ended AI service
+      </div>
+    </main>
+    <div id="notice" class="hidden" role="status"></div>
+    <script src="audio-map.js"></script>
+    <script src="lang-es.js"></script>
+    <script src="lang-fr.js"></script>
+    <script src="content-es.js"></script>
+    <script src="content-fr.js"></script>
+    <script src="audio-engine.js"></script>
+    <script src="app.js"></script>
+    <script>
+      if ("serviceWorker" in navigator && location.protocol !== "file:") {
+        navigator.serviceWorker.register("./sw.js").catch(console.warn);
+      }
+    </script>
+  </body>
+</html>
