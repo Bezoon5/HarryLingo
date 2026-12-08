@@ -4,6 +4,15 @@ Duolingo-style **Spanish and French** for Years 7–12 (KS3, GCSE, A level). Ad-
 
 **Play:** https://bezoon5.github.io/HarryLingo/
 
+## What's new in v13
+
+- **A real example sentence for every word** (240 per language). It shows on the new-word card and in the 📖 Words list, with a speaker button.
+- **New exercises built from those sentences**: fill the gap, translate by tapping words, write it in the target language, and listen-and-build.
+- **💡 Grammar tips** for each of the 30 units. They appear before Lesson 1, and the 💡 Tips button on each unit reopens them.
+- **Gender colours**: nouns show blue for masculine and pink for feminine (with a label on the new-word card). Turn it off in Settings.
+- **Six new dialogues per language** instead of four shared lines: three stories and three GCSE-style roleplays, each with its own content and translations.
+- Content lives in `content-es.js` and `content-fr.js`. French content was written by Claude and should be checked by a French teacher.
+
 ## What's new in v12
 
 - **Language chooser** every time the app opens: pick Spanish or French. The 🌍 button switches at any time.

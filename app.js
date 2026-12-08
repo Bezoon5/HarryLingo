@@ -30,6 +30,7 @@
     mistakes: {},
     gameBest: {},
     missions: {},
+    tips: {},
     bosses: {},
     passport: {},
     outfits: ["Explorer"],
@@ -39,6 +40,7 @@
       sound: true,
       sfx: true,
       hearts: true,
+      genders: true,
       rate: 1,
       daily: 50,
       exam: "General",
@@ -312,6 +314,30 @@
   const ukey = (u) => u.year + ":" + u.title;
   const unitWords = (u) =>
     u.words.map((w) => ({ es: w[0], en: w[1], year: u.year }));
+  // v13: example sentences + gender colours
+  const exOf = (w) => (L.examples && L.examples[w.es]) || null;
+  const sentW = (w) => {
+    const x = exOf(w);
+    return x
+      ? { es: x[0], en: x[1], year: w.year, base: w, sentence: true }
+      : null;
+  };
+  const genderOf = (w) => {
+    const o = L.genders && L.genders[w.es];
+    if (o !== undefined) return o || null;
+    if (/^(el|los|le|mon)\b/i.test(w.es)) return "m";
+    if (/^(la|las|ma)\b/i.test(w.es)) return "f";
+    return null;
+  };
+  const gOn = () => S.settings.genders !== false;
+  const gcls = (w) => {
+    const g = gOn() && genderOf(w);
+    return g ? " g-" + g : "";
+  };
+  const richText = (t) =>
+    esc(t)
+      .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
+      .replace(/\*(.+?)\*/g, "<i>$1</i>");
   const NODES = [
     { name: "Lesson 1", icon: "★", level: 0 },
     { name: "Lesson 2", icon: "★", level: 1 },
@@ -606,6 +632,7 @@
           " " +
           esc(u.title) +
           "</h3></div>";
+        band.append(b("💡 Tips", () => showTip(u), "btn small light"));
         band.append(b("📖 Words", () => guide(u), "btn small light"));
         app.append(band);
         const col = document.createElement("div");
@@ -675,22 +702,60 @@
       esc(u.title) +
       '</h2><p class="muted small">Year ' +
       u.year +
-      " words. Tap a word to hear it.</p><div class='glist'></div></div>";
+      " words. Tap a word or sentence to hear it." +
+      (gOn()
+        ? ' <span class="g-m">Blue = masculine</span> · <span class="g-f">pink = feminine</span>'
+        : "") +
+      "</p><div class='glist'></div></div>";
     const list = ov.querySelector(".glist");
     unitWords(u).forEach((w) => {
+      const wrap = document.createElement("div");
+      wrap.className = "gentry";
       const r = b("", () => speak(w.es), "gword");
       r.innerHTML =
-        "<b>" +
+        '<b class="' +
+        gcls(w).trim() +
+        '">' +
         esc(w.es) +
         "</b><span>" +
         esc(w.en) +
         "</span><i>" +
         (mastery(w) >= 4 ? "⭐" : mastery(w) ? "•" : "") +
         "</i>";
-      list.append(r);
+      wrap.append(r);
+      const x = exOf(w);
+      if (x) {
+        const t = b("", () => speak(x[0]), "gsent");
+        t.innerHTML =
+          "🔊 <b>" + esc(x[0]) + "</b> <span>" + esc(x[1]) + "</span>";
+        wrap.append(t);
+      }
+      list.append(wrap);
     });
     ov.querySelector(".sheet").append(b("Close", () => ov.remove(), "btn"));
     ov.onclick = (e) => e.target === ov && ov.remove();
+    document.body.append(ov);
+  }
+
+  function showTip(u, then) {
+    const t = L.tips && L.tips[units.indexOf(u)];
+    if (!t) return then && then();
+    const ov = document.createElement("div");
+    ov.className = "overlay";
+    ov.innerHTML =
+      '<div class="sheet tipsheet" role="dialog" aria-modal="true"><h2>💡 ' +
+      esc(t[0]) +
+      ' tips</h2><p class="muted small">Quick grammar before you start.</p>' +
+      t[1].map((l) => '<p class="tipline">' + richText(l) + "</p>").join("") +
+      "</div>";
+    const go_ = () => {
+      ov.remove();
+      then && then();
+    };
+    ov.querySelector(".sheet").append(
+      b(then ? "Got it – start lesson" : "Close", go_, "btn green"),
+    );
+    ov.onclick = (e) => e.target === ov && go_();
     document.body.append(ov);
   }
 
@@ -824,16 +889,61 @@
 
   // ---------- building a lesson ----------
   const TYPES = [
-    ["mcq_es", "mcq_en", "listen_pick", "tiles_en"],
-    ["mcq_es", "mcq_en", "listen_pick", "tiles_en", "type_es"],
-    ["tiles_en", "type_es", "listen_type", "mcq_en", "tiles_es", "type_en"],
-    ["type_es", "listen_type", "tiles_es", "type_en", "tiles_en"],
+    ["mcq_es", "mcq_en", "listen_pick", "tiles_en", "cloze"],
+    [
+      "mcq_es",
+      "mcq_en",
+      "listen_pick",
+      "tiles_en",
+      "type_es",
+      "cloze",
+      "sent_en",
+    ],
+    [
+      "tiles_en",
+      "type_es",
+      "listen_type",
+      "mcq_en",
+      "tiles_es",
+      "type_en",
+      "cloze",
+      "sent_en",
+      "sent_es",
+      "sent_listen",
+    ],
+    [
+      "type_es",
+      "listen_type",
+      "tiles_es",
+      "type_en",
+      "tiles_en",
+      "cloze",
+      "sent_es",
+      "sent_listen",
+      "sent_en",
+    ],
   ];
+  const SENT_TYPE = {
+    sent_en: "tiles_en",
+    sent_es: "tiles_es",
+    sent_listen: "listen_build",
+  };
+  function exFor(w, type) {
+    if (SENT_TYPE[type]) {
+      const sw = sentW(w);
+      return sw
+        ? { type: SENT_TYPE[type], w: sw, sentence: true }
+        : { type: "mcq_es", w };
+    }
+    return { type, w };
+  }
   function pickType(w, level, simple) {
     const audio = S.settings.sound !== false;
     let opts = simple ? ["mcq_es", "mcq_en"] : TYPES[level].slice();
     opts = opts.filter((t) => {
-      if (!audio && t.startsWith("listen")) return false;
+      if (!audio && (t.startsWith("listen") || t === "sent_listen"))
+        return false;
+      if ((t === "cloze" || t.startsWith("sent_")) && !exOf(w)) return false;
       if (t === "tiles_en" && w.en.split(" ").length < 2) return false;
       if (t === "tiles_es" && w.es.split(" ").length < 2) return false;
       if (t === "listen_type" && w.es.length > 22) return false;
@@ -858,10 +968,11 @@
       if (teach && !seen.has(w.es) && !S.review[w.es] && focus.includes(w))
         ex.push({ type: "intro", w });
       seen.add(w.es);
-      ex.push({
-        type: i === 0 && ex.length ? "mcq_es" : pickType(w, level, w.simple),
-        w,
-      });
+      ex.push(
+        i === 0 && ex.length
+          ? { type: "mcq_es", w }
+          : exFor(w, pickType(w, level, w.simple)),
+      );
     });
     const distinct = [
       ...new Map(focus.concat(extra).map((w) => [w.es, w])).values(),
@@ -876,6 +987,11 @@
   function startLesson(u, i, extraOpts = {}) {
     hearts();
     if (heartsOn() && S.hearts <= 0) return outOfHearts();
+    if (i === 0 && !extraOpts.noTip && L.tips && !S.tips[ukey(u)]) {
+      S.tips[ukey(u)] = 1;
+      save();
+      return showTip(u, () => startLesson(u, i, { ...extraOpts, noTip: true }));
+    }
     const ws = unitWords(u),
       half = Math.ceil(ws.length / 2),
       level = NODES[i].level;
@@ -1037,7 +1153,7 @@
       if (e.type === "intro") return next();
       if (skipped && e.type.startsWith("listen")) {
         S.settings.sound = S.settings.sound; // no change, just move on
-        a.ex[a.i] = { type: "mcq_es", w: e.w };
+        a.ex[a.i] = { type: "mcq_es", w: e.w.base || e.w };
         return render();
       }
       const ans = skipped ? "" : getAnswer();
@@ -1048,7 +1164,8 @@
         if (!x.classList.contains("keep")) x.disabled = true;
       });
       foot.classList.add(res.ok ? "good" : "bad");
-      if (e.w && !e.w.noReview) mark(e.w, res.ok, e.skill || "recognition");
+      const bw = e.w && (e.w.base || e.w);
+      if (bw && !bw.noReview) mark(bw, res.ok, e.skill || "recognition");
       if (res.ok) {
         a.right++;
         a.combo++;
@@ -1063,9 +1180,9 @@
             : e.meaning
               ? "<div>" + esc(e.meaning) + "</div>"
               : "");
-        if (a.fixing && e.w && S.mistakes[e.w.es]) {
-          S.mistakes[e.w.es]--;
-          if (S.mistakes[e.w.es] <= 0) delete S.mistakes[e.w.es];
+        if (a.fixing && bw && S.mistakes[bw.es]) {
+          S.mistakes[bw.es]--;
+          if (S.mistakes[bw.es] <= 0) delete S.mistakes[bw.es];
         }
       } else {
         a.wrong++;
@@ -1080,14 +1197,11 @@
         const id = a.i;
         if (!a.requeued.has(id) && e.type !== "match") {
           a.requeued.add(id);
-          a.ex.push({
-            type:
-              e.type === "match"
-                ? "match"
-                : pickType(e.w, Math.min(a.level, 1), e.w?.simple),
-            w: e.w,
-            pairs: e.pairs,
-          });
+          a.ex.push(
+            e.sentence
+              ? { type: e.type, w: e.w, sentence: true }
+              : exFor(e.w, pickType(e.w, Math.min(a.level, 1), e.w?.simple)),
+          );
           a.requeued.add(a.ex.length - 1);
         }
         box.querySelector(".lhearts").textContent =
@@ -1124,6 +1238,11 @@
     if (inp) setTimeout(() => inp.focus(), 50);
   }
   function speakAfter(e) {
+    if (e.type === "cloze") {
+      const x = exOf(e.w);
+      if (x) speak(x[0]);
+      return;
+    }
     if (
       [
         "mcq_es",
@@ -1233,9 +1352,9 @@
         (sub ? '<p class="muted">' + sub + "</p>" : ""),
     );
   }
-  function bubble(body, text, audio) {
+  function bubble(body, text, audio, cls) {
     const d = document.createElement("div");
-    d.className = "bubble";
+    d.className = "bubble" + (cls || "");
     if (audio) d.append(speakerBtn(text));
     const s = document.createElement("span");
     s.textContent = text;
@@ -1249,20 +1368,66 @@
       const c = document.createElement("div");
       c.className = "intro-card";
       c.append(speakerBtn(e.w.es));
+      const g = gOn() && genderOf(e.w);
       c.insertAdjacentHTML(
         "beforeend",
-        '<div class="intro-es">' +
+        '<div class="intro-es' +
+          gcls(e.w) +
+          '">' +
           esc(e.w.es) +
-          '</div><div class="intro-en">' +
+          "</div>" +
+          (g
+            ? '<div class="gtag g-' +
+              g +
+              '">' +
+              (g === "m" ? "masculine" : "feminine") +
+              "</div>"
+            : "") +
+          '<div class="intro-en">' +
           esc(e.w.en) +
           "</div>",
       );
+      const x = exOf(e.w);
+      if (x) {
+        const r = document.createElement("div");
+        r.className = "intro-ex";
+        r.append(b("🔊", () => speak(x[0]), "spk keep sm"));
+        r.insertAdjacentHTML(
+          "beforeend",
+          "<div><b>" + esc(x[0]) + "</b><small>" + esc(x[1]) + "</small></div>",
+        );
+        c.append(r);
+      }
       body.append(c);
       e.auto = e.w.es;
     },
+    cloze(e, body, ready, a) {
+      const x = exOf(e.w);
+      title(body, "Fill in the gap");
+      const at = x[0].toLowerCase().indexOf(e.w.es.toLowerCase());
+      const gap = x[0].slice(0, at) + "_____" + x[0].slice(at + e.w.es.length);
+      bubble(body, gap, false);
+      body.insertAdjacentHTML(
+        "beforeend",
+        '<p class="muted center">' + esc(x[1]) + "</p>",
+      );
+      const cap = (t) =>
+        at === 0 ? t.charAt(0).toUpperCase() + t.slice(1) : t;
+      e.correct = e.w.es;
+      e.meaning = x[0] + " = " + x[1];
+      e.grade = (v) => ({ ok: norm(v) === norm(e.w.es) });
+      return choices(
+        body,
+        shuffle([e.w.es, ...others(e, a, "es")]).map(cap),
+        ready,
+      );
+    },
+    listen_build(e, body, ready, a) {
+      return tilesEx(e, body, ready, a, "en", "es", { listen: true });
+    },
     mcq_es(e, body, ready, a) {
       title(body, "What does this mean?");
-      bubble(body, e.w.es, true);
+      bubble(body, e.w.es, true, gcls(e.w));
       e.auto = e.w.es;
       e.correct = e.w.en;
       e.grade = (x) => ({ ok: norm(x) === norm(e.w.en) });
@@ -1397,15 +1562,27 @@
       return () => "done";
     },
   };
-  function tilesEx(e, body, ready, a, from, to) {
+  function tilesEx(e, body, ready, a, from, to, opts = {}) {
     title(
       body,
-      to === "en" ? "Translate this sentence" : "Write this in " + L.name,
+      opts.listen
+        ? "Tap what you hear"
+        : to === "en"
+          ? "Translate this sentence"
+          : "Write this in " + L.name,
     );
-    bubble(body, e.w[from], from === "es");
-    if (from === "es") e.auto = e.w.es;
+    if (opts.listen) {
+      const s = document.createElement("div");
+      s.className = "listen";
+      s.append(speakerBtn(e.w.es), speakerBtn(e.w.es, true));
+      body.append(s);
+      e.auto = e.w.es;
+    } else {
+      bubble(body, e.w[from], from === "es");
+      if (from === "es") e.auto = e.w.es;
+    }
     const target = e.w[to]
-      .replace(/[¿?¡!.,«»]/g, "")
+      .replace(/[¿?¡!.,;:«»]/g, "")
       .split(/\s+/)
       .filter(Boolean);
     const extras = shuffle(
@@ -1413,7 +1590,7 @@
         ...new Set(
           others(e, a, to, 6)
             .join(" ")
-            .replace(/[¿?¡!.,«»]/g, "")
+            .replace(/[¿?¡!.,;:«»]/g, "")
             .split(/\s+/),
         ),
       ].filter(
@@ -1465,6 +1642,7 @@
     draw();
     e.correct = e.w[to];
     if (to === "en") e.meaning = e.w.es + " = " + e.w.en;
+    else if (e.sentence) e.meaning = e.w.en;
     e.grade = (x) => {
       const ok =
         to === "en" ? normEn(x) === normEn(e.w.en) : norm(x) === norm(e.w.es);
@@ -1835,6 +2013,14 @@
       save();
     };
     line("Sound effects (correct / wrong)", sfx);
+    let gz = document.createElement("input");
+    gz.type = "checkbox";
+    gz.checked = S.settings.genders !== false;
+    gz.onchange = () => {
+      S.settings.genders = gz.checked;
+      save();
+    };
+    line("Colour nouns by gender (blue = masculine, pink = feminine)", gz);
     let hz = document.createElement("input");
     hz.type = "checkbox";
     hz.checked = S.settings.hearts !== false;
@@ -2501,6 +2687,8 @@
       ),
     );
   }
+  const dlg = (kind) =>
+    L.dialogues.map((d, i) => [d, i]).filter(([d]) => d.kind === kind);
   function stories() {
     let p = panel(
       "📖 Interactive stories",
@@ -2508,7 +2696,12 @@
     );
     tiles(
       p,
-      L.stories.map(([ic, t, d], i) => [ic, t, d, () => startStory(i)]),
+      dlg("story").map(([d, i]) => [
+        d.icon,
+        d.title,
+        d.desc,
+        () => startStory(i),
+      ]),
     );
   }
   function startStory(i) {
@@ -2520,61 +2713,74 @@
     if (!a || a.kind !== "story") {
       let p = panel(
         "🎭 Guided conversations",
-        "Scripted, age-appropriate roleplays. No open-ended AI.",
+        "Scripted roleplays like the speaking exam. Pick the most natural reply.",
       );
-      [
-        "Meeting a friend",
-        "Ordering lunch",
-        "Asking directions",
-        "GCSE roleplay",
-      ].forEach((x, i) => p.append(b(x, () => startStory(i % 3), "btn alt")));
+      tiles(
+        p,
+        dlg("role").map(([d, i]) => [
+          d.icon,
+          d.title,
+          d.desc,
+          () => startStory(i),
+        ]),
+      );
       return;
     }
-    let p = panel("🎭 " + L.stories[a.i][1]);
-    if (a.step >= 4) {
+    const d = L.dialogues[a.i];
+    let p = panel(d.icon + " " + d.title);
+    if (a.step >= d.lines.length) {
       p.innerHTML =
         "<h2>🎉 Conversation complete!</h2><p>" +
         a.score +
-        " / 4 natural responses.</p>";
+        " / " +
+        d.lines.length +
+        " natural responses.</p>";
       if (!a.rewarded) {
         reward(a.score * 10);
         a.rewarded = true;
       }
-      p.append(b("More stories", () => go("stories")));
+      p.append(
+        b("More " + (d.kind === "story" ? "stories" : "conversations"), () => {
+          A = null;
+          go(d.kind === "story" ? "stories" : "conversation");
+        }),
+      );
       return;
     }
-    let [es, en, choices, correct] = storyLines[a.step];
+    const [es, en, right, rightEn, w1, w2] = d.lines[a.step];
     p.innerHTML +=
       '<div class="stage"><b>' +
       esc(L.npc) +
       "</b><h3>" +
-      es +
+      esc(es) +
       '</h3><p class="muted">' +
-      en +
+      esc(en) +
       "</p></div>";
     p.append(b("🔊 Listen", () => speak(es), "btn alt small"));
+    speak(es);
     let o = document.createElement("div");
     o.className = "options";
     p.append(o);
-    choices.forEach((x) =>
+    shuffle([right, w1, w2]).forEach((x) =>
       o.append(
         b(
           x,
           () => {
-            if (x === correct) a.score++;
+            const ok = x === right;
+            if (ok) a.score++;
             o.querySelectorAll("button").forEach((y) => (y.disabled = true));
+            speak(right);
             p.append(
               Object.assign(document.createElement("div"), {
                 className: "feedback",
-                textContent:
-                  x === correct
-                    ? "✅ Natural reply!"
-                    : "💡 Better reply: " + correct,
+                textContent: ok
+                  ? "✅ Natural reply! " + rightEn
+                  : "💡 Better reply: " + right + " (" + rightEn + ")",
               }),
             );
             p.append(
               b(
-                "Continue",
+                a.step + 1 >= d.lines.length ? "Finish" : "Continue",
                 () => {
                   a.step++;
                   render();
@@ -2907,7 +3113,7 @@
     p.append(b("Print report", () => print(), "btn ghost"));
   }
   // ================= v11: audio settings, voice help, start-up =================
-  const VERSION = "12.0.0";
+  const VERSION = "13.0.0";
   function deviceKind() {
     const u = navigator.userAgent;
     if (

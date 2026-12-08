@@ -1326,3 +1326,88 @@ body.chooser .stats {
     height: 60px;
   }
 }
+
+/* v13: gender colours, sentences, tips */
+:root {
+  --gm: #1c6ed4;
+  --gf: #d6336c;
+}
+body.dark {
+  --gm: #6aa8ff;
+  --gf: #ff7fae;
+}
+.g-m {
+  color: var(--gm) !important;
+}
+.g-f {
+  color: var(--gf) !important;
+}
+.bubble.g-m span,
+.bubble.g-f span {
+  color: inherit;
+}
+.gtag {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 2px 10px;
+  border-radius: 99px;
+  border: 1.5px solid currentColor;
+}
+.intro-ex {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  text-align: left;
+  max-width: 100%;
+}
+.intro-ex b {
+  display: block;
+  font-size: 17px;
+}
+.intro-ex small {
+  display: block;
+  color: var(--muted);
+  font-size: 14px;
+}
+.spk.sm {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  font-size: 16px;
+}
+.gentry {
+  display: grid;
+  gap: 4px;
+}
+.gsent {
+  text-align: left;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 14px;
+  padding: 0 13px 6px;
+  cursor: pointer;
+}
+.gsent b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.gsent span {
+  display: block;
+  padding-left: 22px;
+}
+.sheet.tipsheet .tipline {
+  font-size: 16px;
+  line-height: 1.5;
+  margin: 10px 0;
+}
+.center {
+  text-align: center;
+}
