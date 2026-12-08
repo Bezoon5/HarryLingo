@@ -2,7 +2,6 @@
   "use strict";
   const $ = (s) => document.querySelector(s),
     app = $("#app"),
-    KEY = "harrylingo_v9",
     levels = [
       [7, "KS3"],
       [8, "KS3"],
@@ -11,252 +10,15 @@
       [11, "KS4 · GCSE"],
       [12, "KS5 · A level"],
     ];
-  const units = [
-    [
-      7,
-      "Greetings",
-      "👋",
-      "hola|hello;adiós|goodbye;gracias|thank you;por favor|please;me llamo|my name is;¿Qué tal?|How are you?;buenos días|good morning;muy bien|very well",
-    ],
-    [
-      7,
-      "Numbers",
-      "🔢",
-      "uno|one;dos|two;tres|three;cuatro|four;cinco|five;diez|ten;once|eleven;doce|twelve",
-    ],
-    [
-      7,
-      "School & family",
-      "🎒",
-      "el colegio|school;el libro|book;la mochila|backpack;mi madre|my mother;mi padre|my father;mi hermana|my sister;mi hermano|my brother;el profesor|teacher",
-    ],
-    [
-      7,
-      "Food & opinions",
-      "🍎",
-      "el agua|water;el pan|bread;la manzana|apple;el queso|cheese;me gusta|I like;me encanta|I love;no me gusta|I do not like;porque|because",
-    ],
-    [
-      7,
-      "Hobbies & colours",
-      "🎨",
-      "rojo|red;azul|blue;verde|green;amarillo|yellow;el fútbol|football;la música|music;jugar|to play;bailar|to dance",
-    ],
-    [
-      8,
-      "Shopping",
-      "👕",
-      "la camiseta|t-shirt;los zapatos|shoes;el vestido|dress;la chaqueta|jacket;caro|expensive;barato|cheap;llevo|I wear;cuesta|it costs",
-    ],
-    [
-      8,
-      "Town",
-      "🗺️",
-      "la estación|station;el cine|cinema;el parque|park;la piscina|swimming pool;a la derecha|on the right;a la izquierda|on the left;todo recto|straight on;hay|there is",
-    ],
-    [
-      8,
-      "Daily routine",
-      "⏰",
-      "me levanto|I get up;me ducho|I shower;me visto|I get dressed;desayuno|I have breakfast;ceno|I have dinner;me acuesto|I go to bed;luego|then;primero|first",
-    ],
-    [
-      8,
-      "Health",
-      "🥗",
-      "la cabeza|head;la pierna|leg;me duele|it hurts;la fruta|fruit;las verduras|vegetables;hago ejercicio|I exercise;debo|I must;sano|healthy",
-    ],
-    [
-      8,
-      "Holidays",
-      "✈️",
-      "fui|I went;fuimos|we went;visité|I visited;comí|I ate;bebí|I drank;nadé|I swam;el verano pasado|last summer;fue genial|it was great",
-    ],
-    [
-      9,
-      "Past tense",
-      "📆",
-      "jugué|I played;vi|I saw;hice|I did;compré|I bought;ayer|yesterday;anoche|last night;salí|I went out;lo pasé bien|I had a good time",
-    ],
-    [
-      9,
-      "Future plans",
-      "🔮",
-      "voy a|I am going to;vamos a|we are going to;quiero|I want;espero|I hope;viajar|to travel;estudiar|to study;trabajar|to work;mañana|tomorrow",
-    ],
-    [
-      9,
-      "Technology",
-      "📱",
-      "el móvil|mobile phone;el ordenador|computer;las redes sociales|social media;mando mensajes|I send messages;subo fotos|I upload photos;peligroso|dangerous;útil|useful;el ciberacoso|cyberbullying",
-    ],
-    [
-      9,
-      "Jobs",
-      "👷",
-      "el médico|doctor;el profesor|teacher;el ingeniero|engineer;el cocinero|cook;me gustaría ser|I would like to be;ganar dinero|to earn money;ayudar|to help;el sueldo|salary",
-    ],
-    [
-      9,
-      "Culture",
-      "🎉",
-      "la Navidad|Christmas;la Nochevieja|New Year’s Eve;los Reyes Magos|the Three Kings;la Semana Santa|Holy Week;celebrar|to celebrate;el desfile|parade;la tradición|tradition;los fuegos artificiales|fireworks",
-    ],
-    [
-      10,
-      "Relationships",
-      "❤️",
-      "llevarse bien|to get on well;discutir|to argue;la confianza|trust;el apoyo|support;comprensivo|understanding;celoso|jealous;la amistad|friendship;el matrimonio|marriage",
-    ],
-    [
-      10,
-      "Wellbeing",
-      "🧘",
-      "la comida basura|junk food;el estrés|stress;dormir|to sleep;mantenerse en forma|to keep fit;evitar|to avoid;perjudicial|harmful;la salud|health;hacer deporte|to do sport",
-    ],
-    [
-      10,
-      "Media",
-      "🎬",
-      "la serie|TV series;la comedia|comedy;el concierto|concert;la entrada|ticket;emocionante|exciting;la trama|plot;el cantante|singer;la película|film",
-    ],
-    [
-      10,
-      "School rules",
-      "🏫",
-      "el uniforme|uniform;las normas|rules;está prohibido|it is forbidden;hay que|one must;aprobar|to pass;suspender|to fail;el examen|exam;la asignatura|subject",
-    ],
-    [
-      10,
-      "Imperfect",
-      "🧸",
-      "jugaba|I used to play;vivía|I used to live;tenía|I used to have;iba|I used to go;veía|I used to see;era|I used to be;siempre|always;antes|before",
-    ],
-    [
-      11,
-      "Tourism",
-      "🧳",
-      "el alojamiento|accommodation;reservar|to book;el vuelo|flight;la maleta|suitcase;el retraso|delay;quejarse|to complain;el paisaje|landscape;inolvidable|unforgettable",
-    ],
-    [
-      11,
-      "Environment",
-      "🌍",
-      "el medio ambiente|environment;el cambio climático|climate change;la contaminación|pollution;reciclar|to recycle;ahorrar energía|to save energy;proteger|to protect;la basura|rubbish;se debería|one should",
-    ],
-    [
-      11,
-      "Social issues",
-      "🤲",
-      "la pobreza|poverty;el voluntariado|volunteering;la igualdad|equality;el racismo|racism;donar|to donate;recaudar dinero|to raise money;la desigualdad|inequality;la organización benéfica|charity",
-    ],
-    [
-      11,
-      "Future work",
-      "🎓",
-      "la universidad|university;el año sabático|gap year;las prácticas|work experience;solicitar|to apply;la carrera|degree or career;trabajaré|I will work;estudiaré|I will study;el bachillerato|A levels",
-    ],
-    [
-      11,
-      "Higher grammar",
-      "🚀",
-      "si tuviera|if I had;viajaría|I would travel;sería|it would be;me gustaría|I would like;cuando sea mayor|when I am older;espero que|I hope that;ojalá|if only;para que|so that",
-    ],
-    [
-      12,
-      "Changing family",
-      "👪",
-      "la familia monoparental|single-parent family;el divorcio|divorce;la natalidad|birth rate;el envejecimiento|ageing;la conciliación|work-life balance;los valores|values;la brecha generacional|generation gap;el matrimonio|marriage",
-    ],
-    [
-      12,
-      "Digital world",
-      "🌐",
-      "la brecha digital|digital divide;la privacidad|privacy;los datos personales|personal data;las noticias falsas|fake news;la adicción|addiction;el teletrabajo|remote working;difundir|to spread;sin embargo|however",
-    ],
-    [
-      12,
-      "Equal rights",
-      "⚖️",
-      "la igualdad de género|gender equality;la brecha salarial|pay gap;los derechos humanos|human rights;la discriminación|discrimination;luchar por|to fight for;lograr|to achieve;a pesar de|in spite of;la ley|law",
-    ],
-    [
-      12,
-      "Culture",
-      "🏛️",
-      "el patrimonio|heritage;el flamenco|flamenco;la arquitectura|architecture;los pueblos indígenas|indigenous peoples;conservar|to preserve;el turismo de masas|mass tourism;la herencia|legacy;la cultura popular|popular culture",
-    ],
-    [
-      12,
-      "Advanced grammar",
-      "🧠",
-      "no creo que|I do not think that;es posible que|it is possible that;aunque|although;por lo tanto|therefore;en cambio|on the other hand;cabe destacar que|it is worth noting that;habría|would have;en conclusión|in conclusion",
-    ],
-  ].map(([year, title, icon, raw]) => ({
-    year,
-    title,
-    icon,
-    words: raw.split(";").map((s) => s.split("|")),
-  }));
-  const verbs = [
-    [
-      "hablar",
-      "to speak",
-      ["hablo", "hablas", "habla", "hablamos", "habláis", "hablan"],
-    ],
-    [
-      "comer",
-      "to eat",
-      ["como", "comes", "come", "comemos", "coméis", "comen"],
-    ],
-    [
-      "vivir",
-      "to live",
-      ["vivo", "vives", "vive", "vivimos", "vivís", "viven"],
-    ],
-    ["ser", "to be", ["soy", "eres", "es", "somos", "sois", "son"]],
-    [
-      "tener",
-      "to have",
-      ["tengo", "tienes", "tiene", "tenemos", "tenéis", "tienen"],
-    ],
-  ];
-  const pron = ["yo", "tú", "él / ella", "nosotros", "vosotros", "ellos"];
-  const places = [
-    ["Madrid", "🏟️", "Find the football stadium"],
-    ["Barcelona", "🏖️", "Order food by the beach"],
-    ["Valencia", "🚲", "Find the cycle route"],
-    ["Mexico City", "🌮", "Shop at the market"],
-    ["Costa Rica", "🌿", "Protect the rainforest"],
-    ["Buenos Aires", "🎭", "Meet a musician"],
-    ["Granada", "🏰", "Complete the GCSE challenge"],
-  ];
-  const storyLines = [
-    [
-      "¿Cómo te llamas?",
-      "What is your name?",
-      ["Me llamo Harry", "Tengo hambre"],
-      "Me llamo Harry",
-    ],
-    [
-      "¿Qué te gusta hacer?",
-      "What do you like doing?",
-      ["Me gusta jugar al fútbol", "La mochila es roja"],
-      "Me gusta jugar al fútbol",
-    ],
-    [
-      "¿Qué hiciste ayer?",
-      "What did you do yesterday?",
-      ["Jugué al fútbol", "Voy a jugar"],
-      "Jugué al fútbol",
-    ],
-    [
-      "¿Qué vas a hacer mañana?",
-      "What are you going to do tomorrow?",
-      ["Voy a estudiar", "Estudié ayer"],
-      "Voy a estudiar",
-    ],
-  ];
+  let KEY = "harrylingo_v9";
+  // Active language pack (see lang-es.js / lang-fr.js). Internal field names use "es" for
+  // the language being learned and "en" for English.
+  let L = null,
+    units = [],
+    verbs = [],
+    pron = [],
+    places = [],
+    storyLines = [];
   const defaults = () => ({
     year: 7,
     xp: 0,
@@ -296,21 +58,44 @@
     missionDate: "",
     missionStage: 0,
   });
-  let S;
+  let S = defaults();
+  // Cross-language preferences (dark mode). Everything else is saved per language.
+  let ui = null;
   try {
-    S = JSON.parse(localStorage.getItem("harrylingo_v9"));
+    ui = JSON.parse(localStorage.getItem("harrylingo_ui"));
   } catch {}
-  if (!S || typeof S !== "object") S = defaults();
-  S = {
-    ...defaults(),
-    ...S,
-    settings: { ...defaults().settings, ...(S.settings || {}) },
+  if (!ui || typeof ui !== "object") {
+    let old = null;
+    try {
+      old = JSON.parse(localStorage.getItem("harrylingo_v9"));
+    } catch {}
+    ui = { dark: !!(old && old.settings && old.settings.dark) };
+  }
+  const saveUi = () => {
+    try {
+      localStorage.setItem("harrylingo_ui", JSON.stringify(ui));
+    } catch {}
   };
-  // Carry over core XP and selected year from earlier local builds where available.
-  if (!S.migrated) {
-    for (const k of ["harrylingo_adventure_v7", "harrylingo_v2"]) {
-      try {
-        const old = JSON.parse(localStorage.getItem(k));
+  function readState(key) {
+    let v = null;
+    try {
+      v = JSON.parse(localStorage.getItem(key));
+    } catch {}
+    return v && typeof v === "object" ? v : null;
+  }
+  function loadState() {
+    const raw = readState(KEY);
+    S = defaults();
+    if (raw)
+      S = {
+        ...S,
+        ...raw,
+        settings: { ...S.settings, ...(raw.settings || {}) },
+      };
+    // Spanish only: carry over core XP from the oldest local builds.
+    if (L.code === "es" && !S.migrated) {
+      for (const k of ["harrylingo_adventure_v7", "harrylingo_v2"]) {
+        const old = readState(k);
         if (old) {
           S.xp = Math.max(S.xp, old.xp || 0);
           S.streak = Math.max(S.streak, old.streak || 0);
@@ -319,12 +104,24 @@
           S.migrated = true;
           break;
         }
-      } catch {}
+      }
+    }
+    S.settings.sound = S.settings.sound !== false;
+    delete S.settings.audioMode;
+    if (!S.day || typeof S.day !== "object") S.day = { date: "", xp: 0 };
+    if (!S.lessons || typeof S.lessons !== "object") S.lessons = {};
+    // v10 → v11: units finished in the old build count as fully completed on the new path
+    if (!S.v11) {
+      units.forEach((u) => {
+        if (S.completed[u.title] && !S.lessons[ukey(u)]) S.lessons[ukey(u)] = 4;
+      });
+      S.v11 = true;
     }
   }
   const save = () => {
+    if (!L) return; // no language chosen yet: never overwrite a saved course
     try {
-      localStorage.setItem("harrylingo_v9", JSON.stringify(S));
+      localStorage.setItem(KEY, JSON.stringify(S));
     } catch {}
   };
   const esc = (s) =>
@@ -343,8 +140,10 @@
     String(s)
       .toLowerCase()
       .normalize("NFD")
+      .replace(/œ/g, "oe")
+      .replace(/æ/g, "ae")
       .replace(/[\u0300-\u036f]/g, "")
-      .replace(/[¿?¡!.,']/g, "")
+      .replace(/[¿?¡!.,;:'’«»]/g, "")
       .replace(/\s+/g, " ")
       .trim();
   const shuffle = (a) => [...a].sort(() => Math.random() - 0.5);
@@ -365,7 +164,7 @@
     setTimeout(() => n.classList.add("hidden"), 2600);
   }
   function header() {
-    document.body.classList.toggle("dark", S.settings.dark);
+    document.body.classList.toggle("dark", ui.dark);
     $("#xp").textContent = "⭐ " + S.xp;
     $("#streak").textContent = "🔥 " + S.streak;
     $("#gems").textContent = "💎 " + S.gems;
@@ -477,6 +276,7 @@
     document.body.classList.toggle("in-lesson", page === "lesson");
     (
       ({
+        choose: choose_,
         home,
         learn,
         play,
@@ -711,7 +511,6 @@
         );
     return d[a.length][b.length];
   }
-  const ART = /^(el|la|los|las|un|una|unos|unas) /;
   // Returns {ok, note}
   function checkTyped(input, target, lang) {
     const n = lang === "en" ? normEn : norm;
@@ -736,15 +535,15 @@
         lang === "es" &&
         raw !== exact &&
         n(raw) === n(exact) &&
-        /[áéíóúñü]/i.test(exact)
+        L.accentRe.test(exact)
       )
         return { ok: true, note: "Watch the accents: " + target };
       return { ok: true };
     }
     if (
       lang === "es" &&
-      ART.test(n(target)) &&
-      got === n(target).replace(ART, "")
+      L.art.test(n(target)) &&
+      got === n(target).replace(L.art, "")
     )
       return { ok: true, note: "Don't forget the article: " + target };
     for (const c of cands)
@@ -928,7 +727,9 @@
     const h = document.createElement("section");
     h.className = "hero2";
     h.innerHTML =
-      '<div class="hero-main"><p class="small">¡Hola, Harry! · Year ' +
+      '<div class="hero-main"><p class="small">' +
+      L.hello +
+      " · Year " +
       S.year +
       " · " +
       levelName(S.year) +
@@ -1255,9 +1056,7 @@
         SFX.good();
         msg.innerHTML =
           "<b>" +
-          ["¡Muy bien!", "¡Excelente!", "¡Perfecto!", "¡Genial!", "Nice!"][
-            Math.floor(Math.random() * 5)
-          ] +
+          L.praise[Math.floor(Math.random() * L.praise.length)] +
           "</b>" +
           (res.note
             ? "<div>" + esc(res.note) + "</div>"
@@ -1396,14 +1195,14 @@
     inp.autocomplete = "off";
     inp.autocapitalize = "off";
     inp.spellcheck = false;
-    inp.lang = lang;
-    inp.placeholder = lang === "es" ? "Escribe en español" : "Type in English";
+    inp.lang = lang === "es" ? L.code : "en";
+    inp.placeholder = lang === "es" ? L.placeholder : "Type in English";
     inp.oninput = () => ready(!!inp.value.trim());
     body.append(inp);
     if (lang === "es") {
       const k = document.createElement("div");
       k.className = "accents";
-      "áéíóúñü¿¡".split("").forEach((ch) =>
+      L.accents.split("").forEach((ch) =>
         k.append(
           b(
             ch,
@@ -1507,7 +1306,7 @@
       return textInput(body, ready, "es");
     },
     type_es(e, body, ready) {
-      title(body, "Write this in Spanish");
+      title(body, "Write this in " + L.name);
       bubble(body, e.w.en);
       e.correct = e.w.es;
       e.skill = "recall";
@@ -1601,12 +1400,12 @@
   function tilesEx(e, body, ready, a, from, to) {
     title(
       body,
-      to === "en" ? "Translate this sentence" : "Write this in Spanish",
+      to === "en" ? "Translate this sentence" : "Write this in " + L.name,
     );
     bubble(body, e.w[from], from === "es");
     if (from === "es") e.auto = e.w.es;
     const target = e.w[to]
-      .replace(/[¿?¡!.,]/g, "")
+      .replace(/[¿?¡!.,«»]/g, "")
       .split(/\s+/)
       .filter(Boolean);
     const extras = shuffle(
@@ -1614,7 +1413,7 @@
         ...new Set(
           others(e, a, to, 6)
             .join(" ")
-            .replace(/[¿?¡!.,]/g, "")
+            .replace(/[¿?¡!.,«»]/g, "")
             .split(/\s+/),
         ),
       ].filter(
@@ -1887,7 +1686,7 @@
     tiles(p, [
       [
         "🏎️",
-        "Spanish Speed Racer",
+        L.name + " Speed Racer",
         "Correct answers move your racer towards the finish.",
         () => startGame("racer"),
       ],
@@ -1900,19 +1699,19 @@
       [
         "🧱",
         "Sentence Factory",
-        "Build a correct Spanish sentence from scrambled words.",
+        "Build a correct " + L.name + " sentence from scrambled words.",
         () => startGame("factory"),
       ],
       [
         "🃏",
         "Memory Match",
-        "Turn over cards to match Spanish with English.",
+        "Turn over cards to match " + L.name + " with English.",
         () => startGame("memory"),
       ],
       [
         "🕵️",
         "Mystery Word",
-        "Use Spanish clues to identify the answer.",
+        "Use " + L.name + " clues to identify the answer.",
         () => startGame("mystery"),
       ],
       [
@@ -1942,7 +1741,7 @@
       [
         "🎧",
         "Listening laboratory",
-        "Hear and transcribe Spanish at different speeds.",
+        "Hear and transcribe " + L.name + " at different speeds.",
         () => go("listenlab"),
       ],
       [
@@ -2019,9 +1818,10 @@
     }
     let dark = document.createElement("input");
     dark.type = "checkbox";
-    dark.checked = S.settings.dark;
+    dark.checked = ui.dark;
     dark.onchange = () => {
-      S.settings.dark = dark.checked;
+      ui.dark = dark.checked;
+      saveUi();
       header();
     };
     line("Dark mode", dark);
@@ -2095,7 +1895,7 @@
               }),
             );
           a.href = url;
-          a.download = "HarryLingo_v9_progress.json";
+          a.download = "HarryLingo_" + L.name + "_progress.json";
           a.click();
           setTimeout(() => URL.revokeObjectURL(url), 1000);
         },
@@ -2141,12 +1941,12 @@
   function schoolList() {
     let p = panel(
       "📝 School vocabulary",
-      "One pair per line: Spanish = English.",
+      "One pair per line: " + L.name + " = English.",
     );
     let t = document.createElement("textarea");
     t.className = "field";
     t.value = S.custom.map((x) => x.join(" = ")).join("\n");
-    t.placeholder = "la camiseta = t-shirt\nel jersey = jumper";
+    t.placeholder = L.customPh;
     p.append(t);
     p.append(
       b("Save list", () => {
@@ -2186,7 +1986,7 @@
   }
   function adventure() {
     let p = panel(
-      "🗺️ Spanish Adventure World",
+      "🗺️ " + L.name + " Adventure World",
       "Choose a destination, complete its missions and collect passport stamps.",
     );
     let g = document.createElement("div");
@@ -2406,16 +2206,7 @@
         "🧱 Sentence Factory",
         "Build the sentence in the right order.",
       );
-    let sentences = [
-      ["Me gusta jugar al fútbol", "I like playing football"],
-      ["Voy a estudiar español mañana", "I am going to study Spanish tomorrow"],
-      [
-        "Ayer fui al cine con mi hermano",
-        "Yesterday I went to the cinema with my brother",
-      ],
-      ["Quiero comprar una camiseta roja", "I want to buy a red t-shirt"],
-      ["El año que viene voy a viajar", "Next year I am going to travel"],
-    ];
+    let sentences = L.sentences;
     if (a.step >= 5) {
       p.innerHTML =
         "<h2>🏁 Factory complete!</h2><p>" + a.score + " / 5 correct.</p>";
@@ -2429,7 +2220,8 @@
     let [es, en] = sentences[a.step],
       tokens = es.split(" "),
       chosen = [];
-    p.innerHTML += "<h3>" + esc(en) + "</h3><p>Arrange the Spanish words:</p>";
+    p.innerHTML +=
+      "<h3>" + esc(en) + "</h3><p>Arrange the " + L.name + " words:</p>";
     let answer = document.createElement("div");
     answer.className = "answer";
     p.append(answer);
@@ -2494,7 +2286,7 @@
   }
   function memoryGame() {
     let a = A,
-      p = panel("🃏 Memory Match", "Find four Spanish-English pairs.");
+      p = panel("🃏 Memory Match", "Find four " + L.name + "-English pairs.");
     if (!a.deck) {
       a.deck = shuffle(pool())
         .slice(0, 4)
@@ -2550,7 +2342,7 @@
     let a = A,
       p = panel(
         "🕵️ Mystery Word",
-        "Use Spanish clues. Each extra clue reduces the reward.",
+        "Use " + L.name + " clues. Each extra clue reduces the reward.",
       );
     let w = a.items[a.step % a.items.length];
     if (a.step >= 8) {
@@ -2562,12 +2354,7 @@
       p.append(b("Back", () => go("play")));
       return;
     }
-    let hints = [
-      "Es una palabra española.",
-      "Empieza con " + w.es[0].toUpperCase() + ".",
-      "Tiene " + w.es.length + " letras.",
-      "En inglés: " + w.en,
-    ];
+    let hints = L.hints(w);
     let h = Math.min(a.revealed[a.step] || 0, 3);
     p.innerHTML +=
       "<p>Word " + (a.step + 1) + " / 8</p><h3>" + hints[h] + "</h3>";
@@ -2670,38 +2457,7 @@
       "🧩 Grammar discovery",
       "Understand a pattern, then practise it.",
     );
-    let examples = {
-      7: [
-        ["el / la", "masculine / feminine articles"],
-        ["me gusta / me gustan", "singular / plural liking"],
-        ["rojo / roja", "adjective agreement"],
-      ],
-      8: [
-        ["hablo / hablas", "present -ar endings"],
-        ["me levanto / te levantas", "reflexive verbs"],
-        ["visité / comí", "preterite"],
-      ],
-      9: [
-        ["jugué / compré", "past tense"],
-        ["voy a + infinitive", "near future"],
-        ["porque / sin embargo", "connectives"],
-      ],
-      10: [
-        ["jugaba / vivía", "imperfect"],
-        ["hay que / está prohibido", "rules"],
-        ["antes / ahora", "past versus present"],
-      ],
-      11: [
-        ["viajaría / sería", "conditional"],
-        ["estudiaré / trabajaré", "future"],
-        ["si tuviera / viajaría", "hypothetical sentences"],
-      ],
-      12: [
-        ["no creo que sea", "subjunctive"],
-        ["por lo tanto / aunque", "advanced linking"],
-        ["habría / hubiera", "complex conditional"],
-      ],
-    }[S.year];
+    let examples = L.grammar[S.year];
     examples.forEach(([es, en]) => {
       let d = document.createElement("div");
       d.className = "unit";
@@ -2750,11 +2506,10 @@
       "📖 Interactive stories",
       "Choose Harry’s reply. Correct choices unlock the best ending.",
     );
-    tiles(p, [
-      ["🏫", "First day at school", "Meet a new friend.", () => startStory(0)],
-      ["🍽️", "At the café", "Order lunch.", () => startStory(1)],
-      ["🎟️", "Lost in Madrid", "Ask for directions.", () => startStory(2)],
-    ]);
+    tiles(
+      p,
+      L.stories.map(([ic, t, d], i) => [ic, t, d, () => startStory(i)]),
+    );
   }
   function startStory(i) {
     A = { kind: "story", i, step: 0, score: 0 };
@@ -2775,9 +2530,7 @@
       ].forEach((x, i) => p.append(b(x, () => startStory(i % 3), "btn alt")));
       return;
     }
-    let p = panel(
-      "🎭 " + ["First day at school", "At the café", "Lost in Madrid"][a.i],
-    );
+    let p = panel("🎭 " + L.stories[a.i][1]);
     if (a.step >= 4) {
       p.innerHTML =
         "<h2>🎉 Conversation complete!</h2><p>" +
@@ -2792,7 +2545,9 @@
     }
     let [es, en, choices, correct] = storyLines[a.step];
     p.innerHTML +=
-      '<div class="stage"><b>Sofía</b><h3>' +
+      '<div class="stage"><b>' +
+      esc(L.npc) +
+      "</b><h3>" +
       es +
       '</h3><p class="muted">' +
       en +
@@ -2844,7 +2599,7 @@
     p.append(b("🐢 Slow", () => speak(w.es, true), "btn ghost"));
     let inp = document.createElement("input");
     inp.className = "field";
-    inp.placeholder = "Type in Spanish";
+    inp.placeholder = "Type in " + L.name;
     p.append(inp);
     let checked = false;
     p.append(
@@ -3042,7 +2797,7 @@
       [
         "🔄",
         "Translation",
-        "Typed recall of Spanish vocabulary.",
+        "Typed recall of " + L.name + " vocabulary.",
         () =>
           startQuiz(
             "Translation",
@@ -3068,7 +2823,9 @@
   function writing() {
     let p = panel(
       "✍️ Writing practice",
-      "Write in Spanish. Check your own work against the checklist; this is not AI marking.",
+      "Write in " +
+        L.name +
+        ". Check your own work against the checklist; this is not AI marking.",
     );
     let sel = document.createElement("select");
     sel.className = "field";
@@ -3090,7 +2847,7 @@
     p.append(sel);
     let t = document.createElement("textarea");
     t.className = "field";
-    t.placeholder = "Write your answer in Spanish…";
+    t.placeholder = "Write your answer in " + L.name + "…";
     p.append(t);
     p.insertAdjacentHTML(
       "beforeend",
@@ -3150,7 +2907,7 @@
     p.append(b("Print report", () => print(), "btn ghost"));
   }
   // ================= v11: audio settings, voice help, start-up =================
-  const VERSION = "11.0.0";
+  const VERSION = "12.0.0";
   function deviceKind() {
     const u = navigator.userAgent;
     if (
@@ -3163,18 +2920,8 @@
     if (/Windows/.test(u)) return "windows";
     return "other";
   }
-  const VOICE_HELP = {
-    ios: "On iPhone/iPad: open <b>Settings → Accessibility → Spoken Content → Voices → Spanish</b>, choose <b>Mónica</b> (Spain) or <b>Paulina</b> (Mexico) and download the <b>Enhanced</b> or <b>Premium</b> version. It works offline afterwards. Then close and reopen HarryLingo and pick it below.",
-    android:
-      "On Android: open <b>Settings → System → Languages &amp; input → Text-to-speech</b>, choose <b>Speech Services by Google</b>, tap ⚙️ → <b>Install voice data → Spanish (Spain)</b> and download a voice. It works offline afterwards. Then reopen HarryLingo.",
-    mac: "On a Mac: open <b>System Settings → Accessibility → Spoken Content → System voice → Manage Voices</b>, tick a Spanish <b>Enhanced/Premium</b> voice such as <b>Mónica</b>, then reload HarryLingo. In Chrome, “Google español” is also available.",
-    windows:
-      "On Windows: in <b>Microsoft Edge</b> the “Microsoft Elvira/Álvaro Online (Natural)” voices sound the most human (need internet). For offline use, open <b>Settings → Time &amp; language → Speech → Add voices → Spanish (Spain)</b>. In Chrome, “Google español” also sounds natural (needs internet).",
-    other:
-      "Install a Spanish text-to-speech voice for your device, then reload HarryLingo. In Chrome, “Google español” sounds natural; in Edge, the “Natural” voices are best.",
-  };
   function voiceHelpHtml() {
-    return '<p class="small">' + VOICE_HELP[deviceKind()] + "</p>";
+    return '<p class="small">' + L.voice.help[deviceKind()] + "</p>";
   }
   function audioSettings(p, line) {
     const st = window.HarryAudio.status();
@@ -3185,7 +2932,7 @@
       S.settings.sound = sound.checked;
       save();
     };
-    line("Spoken Spanish", sound);
+    line("Spoken " + L.name, sound);
     const sel = document.createElement("select");
     sel.className = "field";
     const label = {
@@ -3201,7 +2948,7 @@
         new Option(
           all.length
             ? "Best available (" + all[0].name + ")"
-            : "No Spanish voice found",
+            : "No " + L.name + " voice found",
           "",
         ),
       );
@@ -3224,9 +2971,9 @@
     sel.onchange = () => {
       S.settings.voiceURI = sel.value;
       save();
-      speak("¡Hola! Me llamo Harry. ¿Qué tal?");
+      speak(L.samplePhrase);
     };
-    line("Spanish voice", sel);
+    line(L.name + " voice", sel);
     const rate = document.createElement("select");
     [
       [0.85, "Slower"],
@@ -3239,11 +2986,7 @@
       save();
     };
     line("Speaking speed", rate);
-    p.append(
-      b("🔊 Test voice", () =>
-        speak("¡Hola, Harry! ¿Qué tal? Vamos a aprender español."),
-      ),
-    );
+    p.append(b("🔊 Test voice", () => speak(L.testPhrase)));
     const help = document.createElement("div");
     help.className = "voice-help";
     help.innerHTML =
@@ -3268,12 +3011,18 @@
       const c = document.createElement("section");
       c.className = "panel voice-card";
       c.innerHTML =
-        "<h2>🎙️ Make the Spanish voice sound natural</h2><p class='muted small'>" +
+        "<h2>🎙️ Make the " +
+        L.name +
+        " voice sound natural</h2><p class='muted small'>" +
         (st.count
-          ? "This device's best Spanish voice is “" +
+          ? "This device's best " +
+            L.name +
+            " voice is “" +
             esc(st.best) +
             "”, which can sound a bit flat."
-          : "This device has no Spanish voice installed yet, so words can't be read aloud.") +
+          : "This device has no " +
+            L.name +
+            " voice installed yet, so words can't be read aloud.") +
         " A free, human-sounding voice takes a minute to add:</p>" +
         voiceHelpHtml();
       const row = document.createElement("div");
@@ -3331,28 +3080,109 @@
       bar.classList.remove("hidden");
     } catch {}
   }
-  function init() {
-    S.settings.sound = S.settings.sound !== false;
-    delete S.settings.audioMode;
-    if (!S.day || typeof S.day !== "object") S.day = { date: "", xp: 0 };
-    if (!S.lessons || typeof S.lessons !== "object") S.lessons = {};
-    // v10 → v11: units finished in the old build count as fully completed on the new path
-    if (!S.v11) {
-      units.forEach((u) => {
-        if (S.completed[u.title] && !S.lessons[ukey(u)]) S.lessons[ukey(u)] = 4;
-      });
-      S.v11 = true;
-    }
-    checkStreak();
-    const ver = $("#ver");
-    if (ver) ver.textContent = "v" + VERSION;
-    window.addEventListener("harryaudio:novoice", () =>
-      toast("🔇 No Spanish voice on this device – see Settings to add one"),
+  // ---------- language chooser ----------
+  const LANG_ORDER = ["es", "fr"];
+  function setLang(code) {
+    L = window.LANGS[code];
+    KEY = L.key;
+    units = L.units.map(([year, title, icon, raw]) => ({
+      year,
+      title,
+      icon,
+      words: raw.split(";").map((x) => x.split("|")),
+    }));
+    verbs = L.verbs;
+    pron = L.pron;
+    places = L.places;
+    storyLines = L.storyLines;
+    document.body.classList.remove("chooser");
+    LANG_ORDER.forEach((c) =>
+      document.body.classList.toggle("lang-" + c, c === code),
     );
+    window.HarryAudio.setLang(L.voice);
+    loadState();
+  }
+  function startLang(code) {
+    setLang(code);
+    checkStreak();
+    A = null;
     header();
     go("home");
+  }
+  function switchLang() {
+    save();
+    window.HarryAudio.stop();
+    L = null;
+    S = defaults();
+    A = null;
+    document.body.classList.add("chooser");
+    LANG_ORDER.forEach((c) => document.body.classList.remove("lang-" + c));
+    go("choose");
+  }
+  function choose_() {
+    const h = document.createElement("section");
+    h.className = "choose-hero";
+    h.innerHTML =
+      "<h1>HarryLingo</h1><p>Hola ! Bonjour ! Choose the language you want to learn today.</p>";
+    app.append(h);
+    const row = document.createElement("div");
+    row.className = "choose-grid";
+    LANG_ORDER.forEach((code) => {
+      const P = window.LANGS[code],
+        st = readState(P.key),
+        lessons =
+          st && st.lessons
+            ? Object.values(st.lessons).reduce((a, b) => a + b, 0)
+            : 0,
+        started = st && (st.xp > 0 || lessons > 0),
+        card = document.createElement("button");
+      card.className = "choose-card lc-" + code;
+      card.setAttribute("aria-label", "Learn " + P.name);
+      card.innerHTML =
+        '<div class="flagbig flag-' +
+        code +
+        '"></div><h2>' +
+        P.native +
+        '</h2><p class="muted">Learn ' +
+        P.name +
+        " · Years 7–12</p>" +
+        (started
+          ? '<div class="choose-stats"><span>Year ' +
+            (st.year || 7) +
+            "</span><span>⭐ " +
+            (st.xp || 0) +
+            "</span><span>🔥 " +
+            (st.streak || 0) +
+            "</span></div>"
+          : '<div class="choose-stats"><span>New course</span></div>') +
+        '<span class="btn big green">' +
+        (started ? "Continue" : "Start") +
+        "</span>";
+      card.onclick = () => startLang(code);
+      row.append(card);
+    });
+    app.append(row);
+    app.insertAdjacentHTML(
+      "beforeend",
+      '<p class="muted small" style="text-align:center">Each language keeps its own XP, streak, gems, hearts and progress. You can switch any time with the 🌍 button.</p>',
+    );
+  }
+  function init() {
+    const ver = $("#ver");
+    if (ver) ver.textContent = "v" + VERSION;
+    $("#switch").onclick = switchLang;
+    window.addEventListener("harryaudio:novoice", () =>
+      toast(
+        "🔇 No " +
+          (L ? L.name : "") +
+          " voice on this device – see Settings to add one",
+      ),
+    );
+    document.body.classList.add("chooser");
+    header();
+    go("choose");
     if (location.protocol !== "file:") setTimeout(checkUpdate, 1500);
-    setInterval(() => page !== "lesson" && header(), 60000);
+    setInterval(() => L && page !== "lesson" && header(), 60000);
   }
   init();
 })();

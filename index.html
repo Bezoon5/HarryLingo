@@ -15,7 +15,7 @@
     <link rel="apple-touch-icon" href="icons/icon-192.png" />
     <link rel="stylesheet" href="styles.css" />
   </head>
-  <body>
+  <body class="chooser">
     <header>
       <div class="brand">
         <span class="flag"></span>HarryLingo
@@ -26,6 +26,13 @@
         ><span id="streak" class="chip">🔥 0</span
         ><span id="gems" class="chip">💎 0</span
         ><span id="hearts" class="chip">❤️ 5</span
+        ><button
+          id="switch"
+          class="btn ghost small"
+          aria-label="Switch language"
+          title="Switch language"
+        >
+          🌍</button
         ><button id="settings" class="btn ghost small" aria-label="Settings">
           ⚙️
         </button>
@@ -41,12 +48,14 @@
       </nav>
       <div id="app"></div>
       <div class="footer">
-        HarryLingo · Year 7–12 · Offline guided gameplay · No open-ended AI
-        service
+        HarryLingo · Spanish &amp; French · Year 7–12 · Works offline · No
+        open-ended AI service
       </div>
     </main>
     <div id="notice" class="hidden" role="status"></div>
     <script src="audio-map.js"></script>
+    <script src="lang-es.js"></script>
+    <script src="lang-fr.js"></script>
     <script src="audio-engine.js"></script>
     <script src="app.js"></script>
     <script>
