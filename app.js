@@ -816,6 +816,10 @@
       "btn big green",
     );
     h.querySelector(".hero-main").append(go1);
+    app.insertAdjacentHTML(
+      "beforeend",
+      '<div class="choose-art home-art">' + window.SCENES[L.code] + "</div>",
+    );
     app.append(h);
     const st = document.createElement("div");
     st.className = "grid three statrow";
@@ -872,6 +876,7 @@
       b("🎮 Games, stories & exam centre", () => go("play"), "btn alt"),
     );
     voiceCard();
+    app.append(verLine());
   }
   function practiseMistakes() {
     const ws = pool().filter((w) => S.mistakes[w.es]);
@@ -3113,7 +3118,7 @@
     p.append(b("Print report", () => print(), "btn ghost"));
   }
   // ================= v11: audio settings, voice help, start-up =================
-  const VERSION = "13.0.0";
+  const VERSION = "14.0.0";
   function deviceKind() {
     const u = navigator.userAgent;
     if (
@@ -3256,13 +3261,25 @@
       if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0);
     return false;
   }
+  let updVer = null;
+  async function applyUpdate() {
+    try {
+      const reg = await navigator.serviceWorker?.getRegistration();
+      await reg?.update();
+    } catch {}
+    location.reload();
+  }
+  // Returns "new", "latest" or "error". Same approach as the other apps:
+  // checked on open, on return to the app, when back online and every 5 minutes.
   async function checkUpdate() {
+    if (location.protocol === "file:") return "error";
     try {
       const r = await fetch("version.json?t=" + Date.now(), {
         cache: "no-store",
       });
       const v = await r.json();
-      if (!newer(v.version, VERSION)) return;
+      if (!newer(v.version, VERSION)) return "latest";
+      updVer = v.version;
       const bar = $("#update");
       bar.innerHTML =
         "<span>✨ HarryLingo " +
@@ -3270,21 +3287,34 @@
         " is ready" +
         (v.notes ? " – " + esc(v.notes) : "") +
         "</span>";
-      bar.append(
-        b(
-          "Update now",
-          async () => {
-            try {
-              const reg = await navigator.serviceWorker?.getRegistration();
-              await reg?.update();
-            } catch {}
-            location.reload();
-          },
-          "btn small green",
-        ),
-      );
+      bar.append(b("Update now", applyUpdate, "btn small green"));
       bar.classList.remove("hidden");
-    } catch {}
+      return "new";
+    } catch {
+      return "error";
+    }
+  }
+  function verLine() {
+    const p = document.createElement("p");
+    p.className = "appver muted small";
+    const btn = b(
+      "Check for update",
+      async () => {
+        if (updVer) return applyUpdate();
+        btn.textContent = "Checking…";
+        const r = await checkUpdate();
+        btn.textContent =
+          r === "new"
+            ? "Version " + updVer + " is ready – tap Update now"
+            : r === "latest"
+              ? "You have the latest version"
+              : "Couldn't check – are you online?";
+        setTimeout(() => (btn.textContent = "Check for update"), 4000);
+      },
+      "linkbtn",
+    );
+    p.append("HarryLingo v" + VERSION + " · ", btn);
+    return p;
   }
   // ---------- language chooser ----------
   const LANG_ORDER = ["es", "fr"];
@@ -3329,7 +3359,9 @@
     const h = document.createElement("section");
     h.className = "choose-hero";
     h.innerHTML =
-      "<h1>HarryLingo</h1><p>Hola ! Bonjour ! Choose the language you want to learn today.</p>";
+      '<div class="choose-art">' +
+      window.SCENES.both +
+      "</div><h1>HarryLingo</h1><p>Hola ! Bonjour ! Choose the language you want to learn today.</p>";
     app.append(h);
     const row = document.createElement("div");
     row.className = "choose-grid";
@@ -3345,7 +3377,9 @@
       card.className = "choose-card lc-" + code;
       card.setAttribute("aria-label", "Learn " + P.name);
       card.innerHTML =
-        '<div class="flagbig flag-' +
+        '<div class="cardart">' +
+        window.SCENES[code] +
+        '</div><div class="flagbig flag-' +
         code +
         '"></div><h2>' +
         P.native +
@@ -3372,6 +3406,7 @@
       "beforeend",
       '<p class="muted small" style="text-align:center">Each language keeps its own XP, streak, gems, hearts and progress. You can switch any time with the 🌍 button.</p>',
     );
+    app.append(verLine());
   }
   function init() {
     const ver = $("#ver");
@@ -3387,7 +3422,12 @@
     document.body.classList.add("chooser");
     header();
     go("choose");
-    if (location.protocol !== "file:") setTimeout(checkUpdate, 1500);
+    setTimeout(checkUpdate, 1500);
+    setInterval(checkUpdate, 5 * 60000);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) checkUpdate();
+    });
+    window.addEventListener("online", checkUpdate);
     setInterval(() => L && page !== "lesson" && header(), 60000);
   }
   init();
