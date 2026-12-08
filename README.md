@@ -1,24 +1,32 @@
-# HarryLingo V10: Full V9 game + Offline PWA
+# HarryLingo
 
-This release merges the full V9 HTML gameplay with the offline PWA infrastructure. It retains the V9 storage key `harrylingo_v9` to preserve progress on the same site origin.
+Duolingo-style Spanish for Years 7–12 (KS3, GCSE, A level). Ad-free, works offline, no accounts.
 
-## Features
+**Play:** https://bezoon5.github.io/HarryLingo/
 
-- All original V9 curriculum, games, adventures, bosses, rhythm, stories, guided conversations, GCSE exercises, collections, outfits, and progress.
-- PWA manifest, icon and service worker.
-- 164 bundled synthetic Spanish MP3s for offline fallback.
-- **Recommended audio: Natural device Spanish voice** in Settings. On iPhone this may sound better than eSpeak, but offline availability depends on the installed voice.
-- **Bundled offline audio** in Settings works without a network but remains robotic.
-- **Custom replacement**: replace a corresponding MP3 file with a licensed, higher-quality recording without changing `audio-map.js`, then increment the cache version in `sw.js`.
+## What's in v11
 
-## Install
+- **Lesson path** for every year: each unit has Lesson 1, Lesson 2, a listening/typing Practice, and a Unit test that earns a trophy.
+- **Seven question types:** new-word cards, meaning and "how do you say" multiple choice, listen and pick, listen and type, typed translation (with an accent keyboard), word-tile sentence building, and tap-the-pairs matching.
+- Duolingo-style **Check / Continue bar**, sound effects, combo counter, mistakes come back at the end of the lesson.
+- **Hearts** (lose one per mistake, +1 every 30 min, practise to earn one back, or refill with gems). They can be switched off in Settings.
+- **Daily goal ring**, streaks with **streak freezes**, gem shop.
+- **Fix my mistakes**, spaced-repetition **Memory review** and a 3-stage **Daily mission**.
+- All the V10 extras are still there: games, adventure map, stories, rhythm, exam centre, grammar, parent dashboard.
+- **Natural voices:** the robotic eSpeak clips are gone. HarryLingo picks the best Spanish voice on the device and explains how to install a free natural one (Settings → Spanish voice).
 
-Upload the contents of this ZIP to the root of `Bezoon5/HarryLingo`, then enable GitHub Pages (main branch, root). Open `https://bezoon5.github.io/HarryLingo/` in Safari and use Share > Add to Home Screen. First visit online to cache the app and MP3s.
+Progress is kept in the browser under the same key as V9/V10 (`harrylingo_v9`), so nothing is lost when upgrading. Units finished in V10 show as complete on the new path.
 
-For desktop testing, serve the folder with `python -m http.server 8765` and open `http://localhost:8765`.
+## Getting a natural voice
 
-## Important
+- **iPhone/iPad:** Settings → Accessibility → Spoken Content → Voices → Spanish → Mónica or Paulina → download *Enhanced* or *Premium*. Works offline.
+- **Android:** Settings → Text-to-speech → Speech Services by Google → Install voice data → Spanish (Spain).
+- **Windows:** Edge's "Natural" voices are best (online). For offline use: Settings → Time & language → Speech → Add voices → Spanish.
+- **Optional:** to use real recordings, add MP3s to `audio/` and list them in `audio-map.js`. They play before the device voice.
 
-The natural device voice is not a downloaded voice pack. Natural offline audio requires a local Spanish voice on the device or licensed prerecorded speech. The old synthetic clips are included only as a fallback. This package does not use an AI API or upload learning data.
+## Releasing an update
 
-Visual in this file was generated with Microsoft Copilot.
+1. Change the code. Set `VERSION` in `app.js`, `version` in `version.json` and `CACHE` in `sw.js` to the new number.
+2. Merge to `main`. GitHub Pages publishes it, and open copies show an "Update now" banner.
+
+Local testing: `python -m http.server 8765` (or `START_HARRYLINGO_WINDOWS.bat`), then open http://localhost:8765.

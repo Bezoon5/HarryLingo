@@ -2,9 +2,14 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="HarryLingo" />
     <meta name="theme-color" content="#6045d7" />
-    <title>HarryLingo V10 · Full Game Offline</title>
+    <title>HarryLingo</title>
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="icon" href="icons/icon-192.png" />
     <link rel="apple-touch-icon" href="icons/icon-192.png" />
@@ -13,15 +18,20 @@
   <body>
     <header>
       <div class="brand">
-        <span class="flag"></span>HarryLingo <span class="small">V9</span>
+        <span class="flag"></span>HarryLingo
+        <span id="ver" class="small"></span>
       </div>
       <div class="stats">
         <span id="xp" class="chip">⭐ 0</span
         ><span id="streak" class="chip">🔥 0</span
         ><span id="gems" class="chip">💎 0</span
-        ><button id="settings" class="btn ghost small">⚙️ Settings</button>
+        ><span id="hearts" class="chip">❤️ 5</span
+        ><button id="settings" class="btn ghost small" aria-label="Settings">
+          ⚙️
+        </button>
       </div>
     </header>
+    <div id="update" class="hidden" role="status"></div>
     <main>
       <nav class="nav">
         <button data-page="home" class="active">🏠 Home</button

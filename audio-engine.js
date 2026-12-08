@@ -1,71 +1,145 @@
+// HarryLingo audio engine v11
+// Uses the best natural Spanish voice installed on the device (Siri/Enhanced/Premium voices on
+// iPhone and Mac, Google voices on Android/Chrome, Microsoft Natural voices on Windows/Edge).
+// The old robotic eSpeak clips are no longer played. If you later add real or licensed
+// high-quality recordings, list them in audio-map.js and they will be used first.
 (() => {
   "use strict";
-  let player = null;
+  const synth = "speechSynthesis" in window ? window.speechSynthesis : null;
   const map = window.AUDIO_MAP || {};
-  function voices() {
-    return "speechSynthesis" in window
-      ? speechSynthesis.getVoices().filter((v) => /^es([-_]|$)/i.test(v.lang))
-      : [];
+  let player = null,
+    cache = [],
+    loaded = null;
+
+  // Higher score = better sounding voice.
+  function score(v) {
+    const n = (v.name + " " + v.voiceURI).toLowerCase();
+    let s = 0;
+    if (/premium/.test(n)) s += 60;
+    if (/enhanced|mejorad/.test(n)) s += 50;
+    if (/natural|neural/.test(n)) s += 55;
+    if (/siri/.test(n)) s += 45;
+    if (/google/.test(n)) s += 40;
+    if (/microsoft/.test(n)) s += 20;
+    if (
+      /(mónica|monica|paulina|marisol|jorge|juan|elvira|álvaro|alvaro|dalia|jorge|helena|laura|pablo)/.test(
+        n,
+      )
+    )
+      s += 10;
+    if (
+      /espeak|compact|eloquence|grandma|grandpa|rocko|shelley|flo|reed|sandy|eddy|bad news|bahh|bells|boing|bubbles|cellos|wobble|zarvox|trinoids|whisper|superstar|organ|jester|junior|ralph|fred|albert|kathy/.test(
+        n,
+      )
+    )
+      s -= 80;
+    if (/^es[-_]es/i.test(v.lang))
+      s += 8; // Castilian Spanish, as taught in most UK schools
+    else if (/^es[-_](mx|us|419)/i.test(v.lang)) s += 4;
+    if (v.localService) s += 3; // works offline
+    return s;
   }
-  function natural(text, slow, settings) {
+  function quality(v) {
+    const s = score(v);
+    return s >= 45
+      ? "natural"
+      : s >= 15
+        ? "good"
+        : s >= 0
+          ? "basic"
+          : "robotic";
+  }
+  function voices() {
+    if (!synth) return [];
+    const list = synth.getVoices().filter((v) => /^es([-_]|$)/i.test(v.lang));
+    if (list.length) cache = list;
+    return cache.slice().sort((a, b) => score(b) - score(a));
+  }
+  // Chrome and Safari load voices asynchronously – wait up to 2.5 s the first time.
+  function ready() {
+    if (voices().length || !synth) return Promise.resolve();
+    if (!loaded)
+      loaded = new Promise((res) => {
+        const done = () => voices().length && res();
+        synth.addEventListener?.("voiceschanged", done);
+        const t = setInterval(
+          () => voices().length && (clearInterval(t), res()),
+          150,
+        );
+        setTimeout(() => (clearInterval(t), res()), 2500);
+      });
+    return loaded;
+  }
+  ready();
+  function pick(settings) {
+    const all = voices();
+    return all.find((v) => v.voiceURI === settings.voiceURI) || all[0] || null;
+  }
+  function stop() {
+    if (player) {
+      player.pause();
+      player = null;
+    }
+    if (synth) synth.cancel();
+  }
+  function speakVoice(text, slow, settings) {
     return new Promise((resolve) => {
-      try {
-        const available = voices();
-        if (!available.length) return resolve(false);
-        const voice =
-          available.find((v) => v.voiceURI === settings.voiceURI) ||
-          available.find((v) => /^es[-_]ES/i.test(v.lang)) ||
-          available[0];
-        if (player) {
-          player.pause();
-          player = null;
-        }
-        speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(text);
-        u.lang = "es-ES";
-        u.voice = voice;
-        u.rate = slow ? 0.72 : 0.94;
-        let started = false;
-        u.onstart = () => {
-          started = true;
-          resolve(true);
-        };
-        u.onend = () => resolve(true);
-        u.onerror = () => resolve(false);
-        speechSynthesis.speak(u);
-        setTimeout(() => {
-          if (!started) resolve(false);
-        }, 1500);
-      } catch {
-        resolve(false);
-      }
+      const voice = pick(settings);
+      if (!synth || !voice) return resolve(false);
+      stop();
+      const u = new SpeechSynthesisUtterance(text);
+      u.voice = voice;
+      u.lang = voice.lang;
+      u.rate = (slow ? 0.62 : 0.92) * (settings.rate || 1);
+      u.pitch = 1;
+      let finished = false;
+      u.onend = () => {
+        finished = true;
+        resolve(true);
+      };
+      u.onerror = (e) => {
+        finished = true;
+        resolve(e.error === "interrupted" || e.error === "canceled");
+      };
+      // Safari sometimes needs a tick after cancel()
+      setTimeout(() => synth.speak(u), 30);
+      setTimeout(() => !finished && resolve(true), 8000);
     });
   }
-  async function recorded(text, slow) {
+  async function speakRecording(text, slow) {
     const path = map[text];
     if (!path) return false;
     try {
-      if (player) player.pause();
-      if ("speechSynthesis" in window) speechSynthesis.cancel();
+      stop();
       player = new Audio(path);
-      player.playbackRate = slow ? 0.78 : 1;
+      player.playbackRate = slow ? 0.8 : 1;
       await player.play();
       return true;
-    } catch (e) {
-      console.warn("Bundled audio unavailable", e);
+    } catch {
       return false;
     }
   }
+  let warned = false;
   async function play(text, slow = false, settings = {}) {
-    if (settings.sound === false) return;
-    const mode = settings.audioMode || "natural";
-    if (mode === "recorded") {
-      if (await recorded(text, slow)) return;
-      await natural(text, slow, settings);
-    } else {
-      if (await natural(text, slow, settings)) return;
-      await recorded(text, slow);
+    if (settings.sound === false || !text) return;
+    if (await speakRecording(text, slow)) return;
+    await ready();
+    const ok = await speakVoice(text, slow, settings);
+    if (!ok && !warned) {
+      warned = true;
+      window.dispatchEvent(new CustomEvent("harryaudio:novoice"));
     }
   }
-  window.HarryAudio = { play, voices };
+  // Tells the app how good the best available voice is, so it can show setup help.
+  function status() {
+    const all = voices();
+    const best = all[0];
+    return {
+      supported: !!synth,
+      count: all.length,
+      best: best ? best.name : null,
+      quality: best ? quality(best) : "none",
+    };
+  }
+  window.HarryAudio = { play, voices, quality, status, ready, stop };
 })();

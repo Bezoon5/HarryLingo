@@ -1,4 +1,7 @@
-const CACHE = "harrylingo-v10-full-1";
+// HarryLingo service worker v11
+// Network-first for app files (so updates arrive as soon as you're online),
+// cache fallback when offline. Bump CACHE with every release.
+const CACHE = "harrylingo-11.0.0";
 const CORE = [
   "./",
   "./index.html",
@@ -7,6 +10,7 @@ const CORE = [
   "./audio-engine.js",
   "./audio-map.js",
   "./manifest.webmanifest",
+  "./version.json",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
 ];
@@ -14,9 +18,12 @@ self.addEventListener("install", (e) =>
   e.waitUntil(
     (async () => {
       const c = await caches.open(CACHE);
-      const text = await (await fetch("./audio-map.js")).text();
-      const files = [...new Set(text.match(/audio\/[a-f0-9]{12}\.mp3/g) || [])];
-      await c.addAll([...CORE, ...files.map((x) => "./" + x)]);
+      await c.addAll(CORE);
+      try {
+        const text = await (await fetch("./audio-map.js")).text();
+        const files = [...new Set(text.match(/audio\/[\w-]+\.mp3/g) || [])];
+        await Promise.allSettled(files.map((f) => c.add("./" + f)));
+      } catch {}
       await self.skipWaiting();
     })(),
   ),
@@ -31,17 +38,29 @@ self.addEventListener("activate", (e) =>
   ),
 );
 self.addEventListener("fetch", (e) => {
-  if (e.request.method !== "GET") return;
+  const req = e.request;
+  if (req.method !== "GET" || new URL(req.url).origin !== location.origin)
+    return;
+  const url = new URL(req.url);
+  if (url.pathname.includes("/audio/")) {
+    e.respondWith(caches.match(req).then((r) => r || fetch(req)));
+    return;
+  }
   e.respondWith(
     (async () => {
-      const c = await caches.match(e.request);
-      if (c) return c;
       try {
-        return await fetch(e.request);
+        const res = await fetch(req, { cache: "no-cache" });
+        if (res.ok && !url.search)
+          (await caches.open(CACHE)).put(req, res.clone());
+        return res;
       } catch {
-        return e.request.mode === "navigate"
-          ? await caches.match("./index.html")
-          : Response.error();
+        const hit = await caches.match(req, {
+          ignoreSearch: url.pathname.endsWith("version.json"),
+        });
+        if (hit) return hit;
+        if (req.mode === "navigate")
+          return (await caches.match("./index.html")) || Response.error();
+        return Response.error();
       }
     })(),
   );
