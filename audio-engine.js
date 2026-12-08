@@ -7,9 +7,17 @@
   "use strict";
   const synth = "speechSynthesis" in window ? window.speechSynthesis : null;
   const map = window.AUDIO_MAP || {};
-  let player = null,
+  let warned = false,
+    player = null,
     cache = [],
     loaded = null;
+  // Which language's voices to look for. Set by the app with setLang().
+  let cfg = {
+    re: /^es([-_]|$)/i,
+    prefer: /^es[-_]es/i,
+    alt: /^es[-_](mx|us|419)/i,
+    names: /(mónica|monica|paulina|marisol)/,
+  };
 
   // Higher score = better sounding voice.
   function score(v) {
@@ -21,21 +29,16 @@
     if (/siri/.test(n)) s += 45;
     if (/google/.test(n)) s += 40;
     if (/microsoft/.test(n)) s += 20;
-    if (
-      /(mónica|monica|paulina|marisol|jorge|juan|elvira|álvaro|alvaro|dalia|jorge|helena|laura|pablo)/.test(
-        n,
-      )
-    )
-      s += 10;
+    if (cfg.names.test(n)) s += 10;
     if (
       /espeak|compact|eloquence|grandma|grandpa|rocko|shelley|flo|reed|sandy|eddy|bad news|bahh|bells|boing|bubbles|cellos|wobble|zarvox|trinoids|whisper|superstar|organ|jester|junior|ralph|fred|albert|kathy/.test(
         n,
       )
     )
       s -= 80;
-    if (/^es[-_]es/i.test(v.lang))
-      s += 8; // Castilian Spanish, as taught in most UK schools
-    else if (/^es[-_](mx|us|419)/i.test(v.lang)) s += 4;
+    if (cfg.prefer.test(v.lang))
+      s += 8; // variety taught in UK schools (es-ES, fr-FR)
+    else if (cfg.alt.test(v.lang)) s += 4;
     if (v.localService) s += 3; // works offline
     return s;
   }
@@ -51,7 +54,7 @@
   }
   function voices() {
     if (!synth) return [];
-    const list = synth.getVoices().filter((v) => /^es([-_]|$)/i.test(v.lang));
+    const list = synth.getVoices().filter((v) => cfg.re.test(v.lang));
     if (list.length) cache = list;
     return cache.slice().sort((a, b) => score(b) - score(a));
   }
@@ -69,6 +72,14 @@
         setTimeout(() => (clearInterval(t), res()), 2500);
       });
     return loaded;
+  }
+  function setLang(c) {
+    cfg = c;
+    cache = [];
+    loaded = null;
+    warned = false;
+    stop();
+    ready();
   }
   ready();
   function pick(settings) {
@@ -119,7 +130,6 @@
       return false;
     }
   }
-  let warned = false;
   async function play(text, slow = false, settings = {}) {
     if (settings.sound === false || !text) return;
     if (await speakRecording(text, slow)) return;
@@ -141,5 +151,5 @@
       quality: best ? quality(best) : "none",
     };
   }
-  window.HarryAudio = { play, voices, quality, status, ready, stop };
+  window.HarryAudio = { play, voices, quality, status, ready, stop, setLang };
 })();

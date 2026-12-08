@@ -1195,3 +1195,134 @@ body.dark .lfoot.bad {
     font-size: 13px;
   }
 }
+
+/* ================= v12: French + language chooser ================= */
+body.lang-fr .flag {
+  background: linear-gradient(
+    90deg,
+    #0055a4 0 33.3%,
+    #fff 33.3% 66.6%,
+    #ef4135 66.6%
+  );
+  border: 1px solid var(--line);
+}
+body.lang-fr .hero2 {
+  background: linear-gradient(125deg, #1c3f9e, #3f5bd0 55%, #c8374a);
+}
+body.lang-fr .unit-band.c0 {
+  background: #1c6fb8;
+}
+body.chooser .nav,
+body.chooser .stats,
+body.chooser .brand .flag,
+body.chooser #ver {
+  display: none;
+}
+body.chooser header {
+  justify-content: center;
+}
+body.chooser .stats {
+  display: none;
+}
+.stats #switch {
+  display: inline-block;
+}
+.choose-hero {
+  text-align: center;
+  padding: 26px 8px 14px;
+}
+.choose-hero h1 {
+  font-size: clamp(32px, 7vw, 48px);
+  margin: 0 0 6px;
+  color: var(--purple);
+}
+.choose-hero p {
+  color: var(--muted);
+  font-size: 18px;
+  margin: 0;
+}
+.choose-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 14px 0 18px;
+}
+.choose-card {
+  text-align: center;
+  border: 3px solid var(--line);
+  border-bottom-width: 6px;
+  border-radius: 24px;
+  background: var(--card);
+  color: var(--ink);
+  padding: 24px 16px 20px;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  transition: transform 0.1s;
+  cursor: pointer;
+}
+.choose-card:hover {
+  transform: translateY(-3px);
+}
+.choose-card:active {
+  transform: translateY(1px);
+}
+.choose-card.lc-es {
+  border-color: #e0a600;
+}
+.choose-card.lc-fr {
+  border-color: #3f5bd0;
+}
+.choose-card h2 {
+  margin: 6px 0 0;
+  font-size: 30px;
+}
+.choose-card p {
+  margin: 0;
+}
+.choose-card .btn {
+  margin-top: 10px;
+  pointer-events: none;
+  width: 100%;
+  max-width: 220px;
+}
+.choose-stats {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.choose-stats span {
+  background: var(--bg);
+  border-radius: 12px;
+  padding: 4px 10px;
+  font-weight: 800;
+  font-size: 13px;
+}
+.flagbig {
+  width: 112px;
+  height: 74px;
+  border-radius: 12px;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.15);
+  border: 2px solid rgba(0, 0, 0, 0.08);
+}
+.flagbig.flag-es {
+  background: linear-gradient(#aa151b 0 25%, #f1bf00 25% 75%, #aa151b 75%);
+}
+.flagbig.flag-fr {
+  background: linear-gradient(
+    90deg,
+    #0055a4 0 33.3%,
+    #fff 33.3% 66.6%,
+    #ef4135 66.6%
+  );
+}
+@media (max-width: 560px) {
+  .choose-grid {
+    grid-template-columns: 1fr;
+  }
+  .flagbig {
+    width: 92px;
+    height: 60px;
+  }
+}

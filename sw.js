@@ -1,13 +1,15 @@
-// HarryLingo service worker v11
+// HarryLingo service worker v12
 // Network-first for app files (so updates arrive as soon as you're online),
 // cache fallback when offline. Bump CACHE with every release.
-const CACHE = "harrylingo-11.0.0";
+const CACHE = "harrylingo-12.0.0";
 const CORE = [
   "./",
   "./index.html",
   "./app.js",
   "./styles.css",
   "./audio-engine.js",
+  "./lang-es.js",
+  "./lang-fr.js",
   "./audio-map.js",
   "./manifest.webmanifest",
   "./version.json",

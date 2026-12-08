@@ -1,8 +1,16 @@
 # HarryLingo
 
-Duolingo-style Spanish for Years 7–12 (KS3, GCSE, A level). Ad-free, works offline, no accounts.
+Duolingo-style **Spanish and French** for Years 7–12 (KS3, GCSE, A level). Ad-free, works offline, no accounts.
 
 **Play:** https://bezoon5.github.io/HarryLingo/
+
+## What's new in v12
+
+- **Language chooser** every time the app opens: pick Spanish or French. The 🌍 button switches at any time.
+- **French course** mirroring the Spanish one: the same 30 units across Years 7–12, the same lessons, hearts, games, adventure, stories, exam centre and parent report.
+- **Separate progress for each language** (XP, streak, gems, hearts, lesson path and word memory). Spanish keeps its existing save, so nothing is lost. Dark mode is shared.
+- French accents keyboard, `œ`/`oe` and missing-accent tolerance, French voice ranking (Thomas, Audrey, Google français…) and French voice setup help.
+- Languages live in `lang-es.js` and `lang-fr.js`. To add another language (German, Italian…) copy one of those files, then add it to `LANG_ORDER` in `app.js` and the two `<script>` lines in `index.html` and `sw.js`.
 
 ## What's in v11
 
@@ -15,7 +23,7 @@ Duolingo-style Spanish for Years 7–12 (KS3, GCSE, A level). Ad-free, works off
 - All the V10 extras are still there: games, adventure map, stories, rhythm, exam centre, grammar, parent dashboard.
 - **Natural voices:** the robotic eSpeak clips are gone. HarryLingo picks the best Spanish voice on the device and explains how to install a free natural one (Settings → Spanish voice).
 
-Progress is kept in the browser under the same key as V9/V10 (`harrylingo_v9`), so nothing is lost when upgrading. Units finished in V10 show as complete on the new path.
+Spanish progress is kept in the browser under the same key as V9/V10 (`harrylingo_v9`); French uses `harrylingo_fr_v1`, so nothing is lost when upgrading. Units finished in V10 show as complete on the new path.
 
 ## Getting a natural voice
 
